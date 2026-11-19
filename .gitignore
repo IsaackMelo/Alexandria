@@ -1,0 +1,13 @@
+# Ambiente Virtual
+venv/
+.venv/
+
+# Configurações e Chaves de API (protege a chave da Groq)
+.env
+
+# Banco de dados vetorial local
+chroma_db/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
