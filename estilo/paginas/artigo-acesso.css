@@ -1,0 +1,102 @@
+/* Acesso aos artigos: selo de exclusivo, fade para os planos e modal de cadastro.
+   Usado em web/artigo.php, web/catalogo-artigo.php e nas páginas de artigo da área do aluno. */
+
+.selo-exclusivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #f6dce1;
+    color: var(--vinho-alexandria);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cadeado-lista {
+    margin-left: 6px;
+    font-size: 11px;
+    color: var(--vinho-alexandria);
+}
+
+/* Prévia (conta sem plano): o texto some num degradê logo depois do primeiro parágrafo. */
+.paywall-artigo {
+    position: relative;
+}
+
+.paywall-fade {
+    height: 110px;
+    margin-top: -110px;
+    position: relative;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 85%);
+    pointer-events: none;
+}
+
+.paywall-caixa {
+    margin: 8px 0 24px;
+    padding: 28px 24px;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    background: #fdf9f3;
+    text-align: center;
+}
+
+.paywall-caixa h2 {
+    margin: 10px 0 8px;
+    font-size: 20px;
+    color: var(--vinho-alexandria);
+}
+
+.paywall-caixa p {
+    margin: 0 auto 18px;
+    max-width: 480px;
+    color: #555;
+}
+
+.paywall-icone {
+    font-size: 26px;
+    color: var(--vinho-alexandria);
+}
+
+.paywall-login {
+    /* "auto" nas laterais: o parágrafo tem largura máxima e, com margem 0, ficava encostado à esquerda */
+    margin: 14px auto 0 !important;
+    font-size: 14px;
+}
+
+.paywall-login a {
+    color: var(--vinho-alexandria);
+    font-weight: 700;
+}
+
+/* Visitante: trecho borrado, sem seleção nem leitura por tela. */
+.leitura-cadastro {
+    filter: blur(6px);
+    user-select: none;
+    pointer-events: none;
+    max-height: 320px;
+    overflow: hidden;
+}
+
+.paywall-cadastro .paywall-caixa {
+    margin-top: -120px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Selo nos cartões do catálogo. */
+.selo-exclusivo-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f6dce1;
+    color: var(--vinho-alexandria);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+}

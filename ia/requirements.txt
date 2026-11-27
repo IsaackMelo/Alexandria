@@ -1,0 +1,7 @@
+flask==3.0.2
+chromadb==0.4.22
+numpy<2            # o chromadb 0.4.22 não funciona com numpy 2 (usa np.float_)
+groq>=1.7,<2        # API do Groq (plano gratuito): https://console.groq.com
+python-dotenv>=1.0
+pypdf>=7.1,<8         # lê o texto de PDFs anexados no Chat
+requests==2.31.0

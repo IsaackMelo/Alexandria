@@ -1,0 +1,390 @@
+<?php
+$paginaAtualNav = basename($_SERVER['PHP_SELF']);
+function navAtivo(string $arquivo, string $paginaAtual): string {
+    return basename($arquivo) === $paginaAtual ? ' class="ativo"' : '';
+}
+// Conta logada (as páginas abrem a sessão por includes/sessao.php antes de incluir a navbar).
+$contaNav = !empty($_SESSION['conta']['id']) ? $_SESSION['conta'] : null;
+$nomeNav  = $contaNav ? trim((string) ($contaNav['nome'] ?? '')) : '';
+$primeiroNomeNav = $nomeNav !== '' ? explode(' ', $nomeNav)[0] : 'Minha conta';
+$escNav = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+?>
+<style>
+
+    :root {
+        --vinho-escuro: #5e1220;
+        --cinza-texto: #555;
+}
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .navbar {
+            display: flex;                
+            justify-content: space-between; 
+            align-items: center;          
+            background-color: var(--vinho-alexandria);
+            height: 65px;                 
+            padding: 0 60px;           
+            position: sticky;             
+            top: 0;                       
+            z-index: 1000;                
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center; 
+        }
+
+        .navbar .logo img {
+            height: 45px;       
+            max-width: 180px;    
+        }
+
+        .nav-links {
+            display: flex;        
+            gap: 32px;         
+            list-style: none;    
+            margin: 0;
+            padding: 0;
+            align-items: center; 
+        }
+
+        .nav-links li a {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;     
+            font-weight: 400;     
+            color: var(--branco); 
+            text-decoration: none;         
+            text-transform: uppercase;      
+            letter-spacing: 0.06em;        
+            padding: 6px 0;                 
+            border-bottom: 2px solid transparent; 
+            transition: color 0.3s;         
+        }
+
+        .nav-links li a:hover {
+            color: var(--dourado-alexandria); 
+            border-bottom-color: var(--dourado-alexandria); 
+        }
+
+        .nav-links li a.ativo {
+            color: #ecd06b;
+            border-bottom-color: var(--dourado-alexandria);
+        }
+
+        .nav-cta a{
+            color: var(--preto-contraste) !important;
+            font-size: 12px;
+            font-weight: 700 !important;            
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: all 0.3s;  
+        }
+
+        .nav-cta {
+            background-color: var(--dourado-alexandria) !important;
+            padding: 7px;    
+            border: none;
+            border-radius: 5px;
+            border-bottom: none !important; 
+        }
+
+        .nav-cta a:hover {
+            background-color: var(--dourado-claro) !important;
+            transform: scale(1.04);
+            border-bottom: none !important;
+            color: var(--preto-contraste) !important;
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        /* Conta logada: nome (abre o menu) e botão de sair. */
+        .nav-conta {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-conta-botao,
+        .nav-links .nav-sair {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 34px;
+            padding: 0 12px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--branco);
+            font: 500 12px 'Inter', sans-serif;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-conta-botao:hover,
+        .nav-conta-botao[aria-expanded="true"],
+        .nav-links .nav-sair:hover {
+            border-color: var(--dourado-alexandria);
+            color: var(--dourado-alexandria);
+        }
+
+        .nav-conta-botao svg,
+        .nav-sair svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .nav-conta-botao .seta {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.2s;
+        }
+
+        .nav-conta-botao[aria-expanded="true"] .seta {
+            transform: rotate(180deg);
+        }
+
+        .nav-conta-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 1100;
+            width: 260px;
+            padding: 14px 16px;
+            background: #fff;
+            border: 1px solid #e8dfd7;
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+            font-family: 'Inter', sans-serif;
+            text-align: left;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .nav-conta-menu[hidden] {
+            display: none;
+        }
+
+        .nav-conta-menu .nome {
+            margin: 0 0 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--vinho-alexandria);
+            overflow-wrap: anywhere;
+        }
+
+        .nav-conta-menu dl {
+            margin: 0 0 12px;
+        }
+
+        .nav-conta-menu dt {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #8a8178;
+        }
+
+        .nav-conta-menu dd {
+            margin: 0 0 8px;
+            font-size: 13px;
+            color: #333;
+            overflow-wrap: anywhere;
+        }
+
+        .nav-conta-menu .acoes {
+            display: flex;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid #eee5dc;
+        }
+
+        .nav-links .nav-conta-menu .acoes a {
+            flex: 1;
+            padding: 8px 0;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .nav-links .nav-conta-menu .acoes .perfil {
+            background: #f5efe6;
+            color: var(--vinho-alexandria);
+        }
+
+        .nav-links .nav-conta-menu .acoes .sair {
+            background: var(--vinho-alexandria);
+            color: #fff;
+        }
+
+        /* Telas médias: menos espaço entre os itens e o "Sair" só com o ícone, para tudo caber numa linha. */
+        @media (min-width: 1001px) and (max-width: 1240px) {
+            .navbar {
+                padding: 0 28px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-links .nav-sair span {
+                display: none;
+            }
+
+            .nav-links .nav-sair {
+                padding: 0 9px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .nav-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border: 1px solid rgba(255,255,255,.6);
+                border-radius: 6px;
+                background: transparent;
+                color: var(--branco);
+                font-size: 20px;
+                cursor: pointer;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 65px;
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 18px 16px;
+                background: var(--vinho-alexandria);
+                box-shadow: 0 8px 16px rgba(0,0,0,.25);
+            }
+
+            .nav-links.aberto {
+                display: flex;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 12px 0;
+                font-size: 13px;
+            }
+
+            .nav-cta {
+                margin-top: 8px;
+                text-align: center;
+            }
+
+            .nav-conta {
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+
+            .nav-conta-botao {
+                flex: 1;
+                justify-content: space-between;
+            }
+
+            .nav-conta-menu {
+                position: static;
+                width: 100%;
+                margin-top: 4px;
+            }
+        }
+</style>
+
+<nav class="navbar">
+        <div class="logo">
+            <a href="../web/index.php">
+                <img src="../imagens/logo.png" alt="Alexandria">
+            </a>
+        </div>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../web/index.php"<?= navAtivo('index.php', $paginaAtualNav) ?>>Home</a></li>
+            <li><a href="../web/plano.php"<?= navAtivo('plano.php', $paginaAtualNav) ?>>Planos</a></li>
+            <li><a href="../web/catalogo-artigo.php"<?= navAtivo('catalogo-artigo.php', $paginaAtualNav) ?>>Artigos</a></li>     
+            <li><a href="../web/missao.php"<?= navAtivo('missao.php', $paginaAtualNav) ?>>Missão</a></li>      
+            <li><a href="../web/contato.php"<?= navAtivo('contato.php', $paginaAtualNav) ?>>Contato</a></li>      
+            <li class="nav-cta"><a href="../auth/login.php">Acesse a Plataforma</a></li>
+            <?php if ($contaNav): ?>
+            <li class="nav-conta">
+                <button type="button" class="nav-conta-botao" id="navContaBotao" aria-expanded="false" aria-controls="navContaMenu" aria-haspopup="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                    <span><?= $escNav($primeiroNomeNav) ?></span>
+                    <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <a href="../auth/logout.php" class="nav-sair" title="Sair da conta" aria-label="Sair da conta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
+                    <span>Sair</span>
+                </a>
+                <div class="nav-conta-menu" id="navContaMenu" hidden>
+                    <p class="nome"><?= $escNav($nomeNav !== '' ? $nomeNav : 'Minha conta') ?></p>
+                    <dl>
+                        <dt>E-mail</dt>
+                        <dd><?= $escNav($contaNav['email'] ?? '') ?></dd>
+                        <dt>Telefone</dt>
+                        <dd><?= $escNav(!empty($contaNav['telefone']) ? $contaNav['telefone'] : 'Não informado') ?></dd>
+                    </dl>
+                    <div class="acoes">
+                        <a href="../web/conta.php" class="perfil">Minha conta</a>
+                        <a href="../auth/logout.php" class="sair">Sair</a>
+                    </div>
+                </div>
+            </li>
+            <?php endif; ?>
+        </ul>
+    </nav>
+
+<script>
+(function () {
+    var botao = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if (!botao || !links) return;
+    botao.addEventListener('click', function () {
+        var aberto = links.classList.toggle('aberto');
+        botao.setAttribute('aria-expanded', String(aberto));
+        botao.innerHTML = aberto ? '&times;' : '&#9776;';
+    });
+})();
+
+// Menu da conta logada: abre no clique; fecha com Esc ou clique fora.
+(function () {
+    var botao = document.getElementById('navContaBotao');
+    var menu = document.getElementById('navContaMenu');
+    if (!botao || !menu) return;
+    function fechar() { menu.hidden = true; botao.setAttribute('aria-expanded', 'false'); }
+    botao.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var abrir = menu.hidden;
+        menu.hidden = !abrir;
+        botao.setAttribute('aria-expanded', String(abrir));
+    });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) fechar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechar(); botao.focus(); } });
+})();
+</script>

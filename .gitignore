@@ -1,0 +1,25 @@
+# Segredos (ficam só na máquina; use os arquivos *.example.php como modelo)
+config/credenciais.php
+config/database.php
+docs/manual-implementacao.md
+
+# Serviço de IA (Python)
+ia/.venv/
+ia/venv/
+ia/chroma_db/
+ia/.env
+__pycache__/
+*.pyc
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+*.log
+*.cache
+
+# Arquivos enviados pelas telas de administração
+imagens/uploads/*
+!imagens/uploads/.htaccess
+arquivos/*
+!arquivos/.htaccess

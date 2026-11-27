@@ -1,0 +1,395 @@
+        :root {
+            --vinho-escuro: #5e1220;
+            --cinza-texto: #555;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--branco-fundo);
+            color: var(--preto-contraste);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .conteudo-principal {
+            flex: 1;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+
+            padding: 40px 60px 80px;
+
+            background-color: var(--branco-fundo);
+
+            position: relative;
+
+            min-height: 400px;
+
+            overflow: hidden;
+        }
+
+        .conteudo-principal h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--preto-contraste);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .imagem-pagamento {
+            display: block;
+
+            max-width: 100%;
+            width: auto;
+            max-height: 350px;
+
+            height: auto;
+
+            object-fit: contain;
+
+            margin-bottom: 25px;
+        }
+
+        .btn-plataforma {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            background-color: var(--vinho-alexandria);
+            color: var(--branco);
+
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+
+            padding: 10px 24px;
+
+            border-radius: 6px;
+            border: none;
+
+            text-decoration: none;
+
+            transition:
+                background-color 0.3s,
+                transform 0.2s;
+
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .btn-plataforma:hover {
+            background-color: var(--vinho-escuro);
+            transform: scale(1.03);
+        }
+
+        .btn-plataforma i {
+            font-size: 0.85rem;
+        }
+
+    
+
+
+        .status-pagamento {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .simbolo-status {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+
+        .simbolo-status .anel {
+            position: absolute;
+            inset: 0;
+            border: 5px solid var(--cinza-medio);
+            border-top-color: var(--vinho-alexandria);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .simbolo-status.carregando .anel {
+            opacity: 1;
+            animation: girar 0.9s linear infinite;
+        }
+
+        @keyframes girar {
+            to { transform: rotate(360deg); }
+        }
+
+        .simbolo-status .icone-status {
+            display: none;
+            font-size: 44px;
+        }
+
+        .simbolo-status.sucesso {
+            background: #eaf6ee;
+        }
+
+        .simbolo-status.sucesso .fa-check {
+            display: block;
+            color: #2e7d4f;
+        }
+
+        .simbolo-status.erro {
+            background: var(--vermelho-bg);
+        }
+
+        .simbolo-status.erro .fa-xmark {
+            display: block;
+            color: var(--vermelho);
+        }
+
+        .acoes-status {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-tentar-novamente {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 22px;
+            border: 1px solid var(--vinho-alexandria);
+            border-radius: 8px;
+            color: var(--vinho-alexandria);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .btn-tentar-novamente:hover {
+            background: var(--vinho-alexandria);
+            color: var(--branco);
+        }
+
+        .aviso-agendado {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 520px;
+            margin: 4px auto 0;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: var(--bege-fundo);
+            color: var(--cinza-texto);
+            font-size: 13px;
+        }
+
+        .aviso-agendado i {
+            color: var(--vinho-alexandria);
+        }
+
+.comprovante {
+    width: 100%;
+    max-width: 620px;
+    margin: 28px auto 8px;
+    padding: 24px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 14px;
+    background: var(--branco);
+    text-align: left;
+}
+
+.comprovante-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--borda-suave);
+}
+
+.comprovante-topo h3 {
+    margin: 0;
+    color: var(--vinho-alexandria);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.comprovante-topo span {
+    color: #4b4f57;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.comprovante-dados {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 8px 14px;
+    margin: 0;
+}
+
+.comprovante-dados dt {
+    color: #4b4f57;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.comprovante-dados dd {
+    margin: 0;
+    color: var(--texto-escuro);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.comprovante-nota {
+    margin: 16px 0 14px;
+    color: #4b4f57;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.btn-imprimir {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--vinho-alexandria);
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--vinho-alexandria);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 560px) {
+    .comprovante-dados {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .comprovante-dados dd {
+        margin-bottom: 8px;
+    }
+}
+
+@media print {
+    nav,
+    .navbar,
+    footer,
+    .banner-verificacao,
+    .simbolo-status,
+    .acoes-status,
+    .btn-imprimir {
+        display: none !important;
+    }
+}
+
+.simbolo-status.pendente {
+    background: #fdf6e3;
+}
+
+.simbolo-status.pendente .fa-clock {
+    display: block;
+    color: #8a6514;
+}
+
+.bloco-pix {
+    width: 100%;
+    max-width: 460px;
+    margin: 20px auto 6px;
+    padding: 22px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 14px;
+    background: var(--branco);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.qr-pix {
+    width: 220px;
+    height: 220px;
+    image-rendering: pixelated;
+}
+
+.valor-pix {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.rotulo-copia {
+    align-self: flex-start;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--texto-escuro);
+}
+
+.codigo-copia {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 8px;
+    background: var(--bege-fundo);
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    word-break: break-all;
+    resize: none;
+}
+
+.bloco-pix .btn-copiar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--vinho-alexandria);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--vinho-alexandria);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nota-pix {
+    margin: 0;
+    color: #4b4f57;
+    font-size: 0.85rem;
+}
+
+.id-order {
+    font-size: 0.85rem;
+    color: #5b6470;
+    margin-top: 6px;
+    word-break: break-all;
+}

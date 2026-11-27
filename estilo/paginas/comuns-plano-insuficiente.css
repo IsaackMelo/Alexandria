@@ -1,0 +1,200 @@
+.area-bloqueio {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 30px;
+    background: var(--bege-fundo);
+}
+
+.cartao-bloqueio {
+    width: 100%;
+    max-width: 560px;
+    padding: 40px 36px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 18px;
+    background: var(--branco);
+    box-shadow: 0 18px 45px -28px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.cartao-bloqueio p,
+.cartao-bloqueio li {
+    -webkit-hyphens: manual;
+    hyphens: manual;
+}
+
+.selo-cadeado {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--vinho-alexandria);
+    color: var(--dourado-alexandria);
+    font-size: 24px;
+}
+
+.rotulo-plano {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fbf3dd;
+    color: #8a6d1b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.cartao-bloqueio h1 {
+    margin: 0 0 12px;
+    color: var(--vinho-alexandria);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.texto-bloqueio {
+    margin: 0 0 24px;
+    color: var(--cinza-texto);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.lista-liberados {
+    margin-bottom: 28px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--bege-fundo);
+    text-align: left;
+}
+
+.titulo-liberados {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--texto-escuro);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.lista-liberados ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-liberados li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+}
+
+.lista-liberados li > i {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--vinho-alexandria);
+    font-size: 14px;
+}
+
+.lista-liberados strong {
+    display: block;
+    color: var(--texto-escuro);
+    font-size: 0.9rem;
+}
+
+.lista-liberados span {
+    display: block;
+    color: var(--cinza-texto);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.acoes-bloqueio {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.botao-bloqueio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-bloqueio.principal {
+    background: var(--vinho-alexandria);
+    color: var(--branco);
+}
+
+.botao-bloqueio.principal:hover {
+    background: var(--vinho-escuro);
+    color: var(--branco);
+}
+
+.botao-bloqueio.secundario {
+    border: 1px solid var(--borda-suave);
+    background: var(--branco);
+    color: var(--texto-escuro);
+}
+
+.botao-bloqueio.secundario:hover {
+    background: var(--bege-fundo);
+}
+
+.aviso-agendado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #e8f4ec;
+    color: #1f6b3a;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .area-bloqueio {
+        padding: 28px 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .cartao-bloqueio {
+        padding: 30px 20px;
+    }
+
+    .cartao-bloqueio h1 {
+        font-size: 1.35rem;
+    }
+
+    .acoes-bloqueio {
+        flex-direction: column-reverse;
+    }
+
+    .botao-bloqueio {
+        width: 100%;
+    }
+}

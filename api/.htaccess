@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Repassa o header Authorization (o Apache do XAMPP o descarta por padrão)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Se não for arquivo nem pasta real, manda para o index.php (roteador da API)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]

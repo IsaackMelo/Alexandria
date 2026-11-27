@@ -1,0 +1,115 @@
+        :root {
+            --cinza-medio:       #e0e0e0;
+}
+
+        .alternativa.correta {
+            border: 1.5px solid #2e9e5b;
+            background: #f6fcf7;
+        }
+
+        .alternativa.correta .letra {
+            background: #2e9e5b;
+            color: #fff;
+        }
+
+        .titulo-sequencia {
+            margin: 0 0 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cinza-texto);
+        }
+
+        .pill-questao {
+            text-decoration: none;
+        }
+
+        .pill-questao.atual {
+            outline: 2px solid var(--dourado-alexandria);
+            outline-offset: 2px;
+        }
+
+        .bloco-dissertativa {
+            margin: 12px 0;
+            padding: 12px 14px;
+            border-left: 3px solid var(--dourado-alexandria);
+            background: var(--bege-section);
+            border-radius: 6px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        .bloco-dissertativa strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .btn-nav-outline.desabilitado,
+        .btn-nav-vinho.desabilitado {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+    
+
+/* Correção da questão dissertativa pela Alexandr.IA */
+.correcao-ia {
+    margin: 12px 0;
+}
+
+.resposta-aluno {
+    padding: 12px 14px;
+    border-left: 3px solid #b9aa95;
+    background: #faf7f2;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.resposta-aluno strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.resposta-aluno p {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.veredito-ia {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f3eee7;
+    color: #5a524b;
+}
+
+.veredito-ia.certa {
+    background: #eef8f1;
+    color: #1f6b3a;
+}
+
+.veredito-ia.parcial {
+    background: #fdf5e2;
+    color: #8a5a00;
+}
+
+.veredito-ia.errada {
+    background: #fdf1ef;
+    color: #a3221a;
+}
+
+.veredito-ia.indisponivel {
+    font-weight: 500;
+}
+
+.explicacao-ia {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #3d3833;
+}

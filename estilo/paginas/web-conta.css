@@ -1,0 +1,384 @@
+/* "Minha conta" na parte web (web/conta.php) */
+
+/* Tira a margem padrão do navegador, como nas outras telas, para a navbar encostar nas bordas */
+body.pagina-site {
+    margin: 0;
+}
+
+body.pagina-site > main.pagina-conta {
+    padding: 48px 60px 72px;
+    background: #faf6ef;
+}
+
+.conta-grade {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    max-width: 1080px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.cartao-conta {
+    background: #fff;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.coluna-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.cartao-conta h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--vinho-alexandria);
+}
+
+.cartao-conta p {
+    color: #4a4a4a;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Resumo (coluna da esquerda) */
+.cartao-resumo {
+    text-align: center;
+    position: sticky;
+    top: 90px;
+}
+
+.avatar-conta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--vinho-alexandria);
+    color: var(--dourado-alexandria);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.cartao-resumo h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c2927;
+    overflow-wrap: anywhere;
+}
+
+.email-resumo {
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+}
+
+.membro-desde {
+    margin: 0;
+    font-size: 13px !important;
+    color: #8a8178 !important;
+}
+
+.plano-resumo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 18px 0;
+    border-top: 1px solid #efe6da;
+    border-bottom: 1px solid #efe6da;
+}
+
+.selo-plano {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #fbf1d6;
+    color: #6b5a2c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.selo-plano.selo-adm {
+    background: #f6dce1;
+    color: var(--vinho-alexandria);
+}
+
+.selo-plano.selo-sem-plano {
+    background: #f1ede8;
+    color: #6f675f;
+}
+
+.texto-sem-plano {
+    margin: 0;
+    font-size: 13px !important;
+}
+
+/* Botões */
+.botao-conta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: 600 14px 'Inter', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.botao-primario {
+    background: var(--dourado-alexandria);
+    color: var(--preto-contraste, #1f1b16);
+}
+
+.botao-primario:hover {
+    background: var(--dourado-claro, #e0c25a);
+    color: var(--preto-contraste, #1f1b16);
+}
+
+.botao-secundario {
+    background: #f5efe6;
+    border-color: #e6dccd;
+    color: var(--vinho-alexandria);
+}
+
+.botao-secundario:hover {
+    border-color: var(--vinho-alexandria);
+    color: var(--vinho-alexandria);
+}
+
+.botao-perigo {
+    background: #b42318;
+    color: #fff;
+}
+
+.botao-perigo:hover {
+    background: #8f1c13;
+    color: #fff;
+}
+
+.botao-sair {
+    width: 100%;
+    background: transparent;
+    border-color: #e6dccd;
+    color: #5a524b;
+}
+
+.botao-sair:hover {
+    border-color: var(--vinho-alexandria);
+    color: var(--vinho-alexandria);
+}
+
+/* Formulário */
+.form-conta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 18px;
+}
+
+.campo-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo-inteiro {
+    grid-column: 1 / -1;
+}
+
+.campo-conta label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3d3833;
+}
+
+.campo-conta input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #ddd2c3;
+    border-radius: 8px;
+    background: #fff;
+    font: 400 14px 'Inter', sans-serif;
+    color: #2c2927;
+}
+
+.campo-conta input:focus {
+    outline: 2px solid rgba(139, 30, 45, 0.25);
+    border-color: var(--vinho-alexandria);
+}
+
+.campo-conta input[readonly] {
+    background: #f7f3ee;
+    color: #6f675f;
+}
+
+.campo-conta small {
+    font-size: 12px;
+    color: #8a8178;
+}
+
+.campo-conta small a,
+.link-conta {
+    color: var(--vinho-alexandria);
+    font-weight: 600;
+}
+
+.acoes-conta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.link-conta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* Privacidade */
+.linha-privacidade {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #f0e8de;
+}
+
+.linha-privacidade:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.linha-privacidade strong {
+    font-size: 14px;
+    color: #2c2927;
+}
+
+.linha-privacidade p {
+    margin: 2px 0 0;
+    font-size: 13px;
+}
+
+.linha-privacidade .botao-conta {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Exclusão */
+.cartao-perigo {
+    border-color: #f1c8c3;
+}
+
+.cartao-perigo h2 {
+    color: #b42318;
+}
+
+.caixa-confirmar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 6px 0 16px;
+    font-size: 14px;
+    color: #3d3833;
+}
+
+.caixa-confirmar input {
+    margin-top: 3px;
+    accent-color: #b42318;
+}
+
+/* Avisos */
+.aviso-conta {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.aviso-conta p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.aviso-conta p + p {
+    margin-top: 6px;
+}
+
+.aviso-ok {
+    border: 1px solid #b9dcc4;
+    background: #eef8f1;
+    color: #1f5132;
+}
+
+.aviso-erro {
+    border: 1px solid #f1c8c3;
+    background: #fdf1ef;
+    color: #8f1c13;
+}
+
+.aviso-erro p {
+    color: #8f1c13 !important;
+}
+
+.nota-adm {
+    font-size: 13px;
+    color: #8a8178;
+    text-align: center;
+}
+
+/* Celular e tablet */
+@media (max-width: 900px) {
+    body.pagina-site > main.pagina-conta {
+        padding: 28px 16px 56px;
+    }
+
+    .conta-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-resumo {
+        position: static;
+    }
+
+    .cartao-conta {
+        padding: 22px 18px;
+    }
+
+    .form-conta {
+        grid-template-columns: 1fr;
+    }
+
+    .linha-privacidade {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acoes-conta .botao-conta {
+        flex: 1;
+    }
+}
